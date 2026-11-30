@@ -57,7 +57,6 @@ img {
 
 .site__main {
   flex: 1;
-  padding-top: var(--header);
 }
 
 .wrap {
@@ -170,7 +169,7 @@ img {
 /* ---------- Типовые блоки страниц ---------- */
 
 .page-head {
-  padding: 48px 0 24px;
+  padding: 120px 0 24px;
 }
 
 .page-head__kicker {
@@ -256,6 +255,7 @@ img {
 /* ---------- Хлебные крошки ---------- */
 
 .crumbs {
+  padding-top: 100px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -807,6 +807,7 @@ img {
 /* ---------- Тёмная полоса хлебных крошек, CTA и скругления ---------- */
 
 .crumb-bar {
+  padding-top: 87px;
   background: #0a0a0b;
   color: #cfcfcf;
   padding: 13px 0;
