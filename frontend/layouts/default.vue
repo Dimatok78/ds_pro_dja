@@ -1,24 +1,15 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+const route = useRoute()
+const menuOpen = ref(route.query.menu === '1')
 </script>
 
 <template>
   <div class="site">
-    <AppHeader />
+    <AppHeader @open="menuOpen = true" />
+    <MegaMenu :open="menuOpen" @close="menuOpen = false" />
     <main class="site__main">
       <slot />
     </main>
     <AppFooter />
   </div>
 </template>
-
-<style scoped>
-.site {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-.site__main {
-  flex: 1;
-}
-</style>

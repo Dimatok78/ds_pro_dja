@@ -1,3 +1,7 @@
+<script setup lang="ts">
+defineEmits<{ open: [] }>()
+</script>
+
 <template>
 <header style="position:fixed;top:0;left:0;right:0;z-index:60;width:100%;background:rgba(10,10,11,.82);border-bottom:1px solid rgba(255,255,255,.10);">
     <div class="ds-row" style="height:74px;align-items:center;">
@@ -8,10 +12,10 @@
         </a>
       </div>
       <div style="display:flex;justify-content:flex-start;">
-        <a href="/catalog" class="nav-trigger">Продукция</a>
+        <a href="/catalog" class="nav-trigger" @click.prevent="$emit('open')">Продукция</a>
       </div>
       <div style="display:flex;justify-content:flex-start;">
-        <a href="#" class="nav-trigger">Применение</a>
+        <a href="#" class="nav-trigger" @click.prevent="$emit('open')">Применение</a>
       </div>
 
       <!-- горизонтальный логотип по центру строки меню — тоже пункт меню (раскрывает «DS PROAUDIO»); без рамки; увеличен до доминирующего размера -->
