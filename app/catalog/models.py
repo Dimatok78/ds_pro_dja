@@ -92,7 +92,13 @@ class Series(ClusterableModel, TimeStampedModel, SEOModel):
 
 @register_snippet
 class Product(ClusterableModel, TimeStampedModel, SEOModel):
-    name = models.CharField("название", max_length=200)
+    name = models.CharField("название", max_length=200, help_text="как в H1 карточки")
+    product_type = models.CharField(
+        "тип изделия",
+        max_length=120,
+        blank=True,
+        help_text="например, «Элемент массива» — подзаголовок под H1",
+    )
     slug = models.SlugField(
         "slug", max_length=120, unique=True, help_text="латиницей, как в макете"
     )
@@ -121,6 +127,7 @@ class Product(ClusterableModel, TimeStampedModel, SEOModel):
 
     panels = [
         FieldPanel("name"),
+        FieldPanel("product_type"),
         FieldPanel("slug"),
         FieldPanel("sku"),
         FieldPanel("categories"),
@@ -155,6 +162,11 @@ class Product(ClusterableModel, TimeStampedModel, SEOModel):
 
     def __str__(self) -> str:
         return self.name
+
+    @property
+    def short_name(self) -> str:
+        """Название для карточек: без префикса бренда («TAURA 8» вместо «DS PROAUDIO TAURA 8»)."""
+        return self.name.removeprefix("DS PROAUDIO ").strip()
 
 
 class ProductSpec(models.Model):

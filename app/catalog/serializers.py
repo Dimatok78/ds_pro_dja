@@ -16,7 +16,16 @@ class CategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ("id", "name", "slug", "description", "sort_order", "products_count")
+        fields = (
+            "id",
+            "name",
+            "slug",
+            "description",
+            "sort_order",
+            "products_count",
+            "seo_title",
+            "seo_description",
+        )
 
 
 class SeriesSerializer(serializers.ModelSerializer):
@@ -25,7 +34,17 @@ class SeriesSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Series
-        fields = ("id", "name", "slug", "categories", "description", "sort_order", "products_count")
+        fields = (
+            "id",
+            "name",
+            "slug",
+            "categories",
+            "description",
+            "sort_order",
+            "products_count",
+            "seo_title",
+            "seo_description",
+        )
 
 
 class ProductSpecSerializer(serializers.ModelSerializer):
@@ -66,6 +85,8 @@ class ProductDocumentSerializer(serializers.ModelSerializer):
 class ProductListSerializer(serializers.ModelSerializer):
     categories = serializers.SlugRelatedField(many=True, read_only=True, slug_field="slug")
     series = serializers.SlugRelatedField(read_only=True, slug_field="slug")
+    series_name = serializers.CharField(source="series.name", read_only=True, default=None)
+    short_name = serializers.CharField(read_only=True)
     image = serializers.SerializerMethodField()
     detail_url = serializers.SerializerMethodField()
 
@@ -74,11 +95,14 @@ class ProductListSerializer(serializers.ModelSerializer):
         fields = (
             "id",
             "name",
+            "short_name",
+            "product_type",
             "slug",
             "sku",
             "short_description",
             "categories",
             "series",
+            "series_name",
             "image",
             "detail_url",
         )
@@ -106,13 +130,11 @@ class ProductDetailSerializer(ProductListSerializer):
     specs = ProductSpecSerializer(many=True, read_only=True)
     images = ProductImageSerializer(many=True, read_only=True)
     documents = ProductDocumentSerializer(many=True, read_only=True)
-    series_name = serializers.CharField(source="series.name", read_only=True, default=None)
     category_names = serializers.SerializerMethodField()
 
     class Meta(ProductListSerializer.Meta):
         fields = ProductListSerializer.Meta.fields + (
             "description",
-            "series_name",
             "category_names",
             "specs",
             "images",

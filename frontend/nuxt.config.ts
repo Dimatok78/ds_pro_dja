@@ -7,6 +7,12 @@ export default defineNuxtConfig({
 
   modules: ['@pinia/nuxt', '@nuxt/eslint'],
 
+  experimental: {
+    // В dev-режиме манифест приложения конфликтует с Vite (#app-manifest).
+    // На SSR и навигацию не влияет: данные запрашиваются через API.
+    appManifest: false,
+  },
+
   css: ['~/assets/css/main.css'],
 
   runtimeConfig: {

@@ -1,93 +1,46 @@
 <script setup lang="ts">
-interface ServiceStatus {
-  ok: boolean
-  version?: string | null
-  error?: string | null
-}
+import type { Category, Paginated } from '~/types/catalog'
 
-interface HealthResponse {
-  status: string
-  django: string
-  python: string
-  debug: boolean
-  database: ServiceStatus
-  cache: ServiceStatus
-}
+const apiBase = useApiBase()
 
-const config = useRuntimeConfig()
-const apiBase = String(import.meta.server ? config.apiServer : config.public.apiBase)
-
-const { data, error, pending, refresh } = await useFetch<HealthResponse>('/health/', {
+const { data: categories } = await useFetch<Paginated<Category>>('/categories/', {
   baseURL: apiBase,
-  key: 'health',
+  key: 'home-categories',
 })
 
 useSeoMeta({
-  title: 'Стек запущен — DS ProAudio',
+  title: 'DS PROAUDIO — профессиональная акустика российского производства',
   description:
-    'Техническая страница проверки стека DS ProAudio: Django, PostgreSQL, Redis и Nuxt 3.',
-  robots: 'noindex',
+    'Линейные массивы, точечные источники звука, звуковые колонны, сценические мониторы и усилители мощности DS PROAUDIO.',
 })
-
-const dbVersion = computed(() => shortVersion(data.value?.database?.version))
 </script>
 
 <template>
-  <main class="page">
-    <header class="header">
-      <p class="brand">DS PROAUDIO</p>
-      <h1>Стек запущен</h1>
-      <p class="lead">
-        Бэкенд Django + DRF, CMS Wagtail, PostgreSQL, Redis и фронтенд Nuxt 3
-        с серверным рендерингом.
+  <div class="container">
+    <section class="hero">
+      <p class="hero__eyebrow">Профессиональная акустика</p>
+      <h1 class="hero__title">Звук, рассчитанный на площадку</h1>
+      <p class="hero__text">
+        Линейные массивы, точечные источники, звуковые колонны, мониторы и усилители
+        для концертных залов, стадионов, храмов, HoReCa и корпоративных пространств.
       </p>
-    </header>
-
-    <p v-if="error" class="alert">
-      Не удалось получить ответ API: {{ error.message }}
-      <button type="button" class="retry" @click="refresh()">Повторить</button>
-    </p>
-
-    <section v-else class="cards">
-      <article class="card">
-        <h2>Django</h2>
-        <p class="value">{{ data?.django ?? '—' }}</p>
-        <p class="hint">Python {{ data?.python ?? '—' }}</p>
-      </article>
-
-      <article class="card">
-        <h2>PostgreSQL</h2>
-        <p class="value" :class="data?.database?.ok ? 'ok' : 'error'">
-          {{ data?.database?.ok ? 'подключена' : 'нет связи' }}
-        </p>
-        <p class="hint">{{ dbVersion }}</p>
-      </article>
-
-      <article class="card">
-        <h2>Redis</h2>
-        <p class="value" :class="data?.cache?.ok ? 'ok' : 'error'">
-          {{ data?.cache?.ok ? 'подключён' : 'нет связи' }}
-        </p>
-        <p class="hint">{{ data?.cache?.error || 'кэш и очереди' }}</p>
-      </article>
-
-      <article class="card">
-        <h2>Режим</h2>
-        <p class="value">{{ data?.debug ? 'DEBUG' : 'production' }}</p>
-        <p class="hint">SSR {{ pending ? 'загружается' : 'включён' }}</p>
-      </article>
+      <NuxtLink to="/catalog" class="button">Смотреть каталог</NuxtLink>
     </section>
 
-    <section class="links">
-      <a href="/api/docs/">API (Swagger)</a>
-      <a href="http://localhost:8000/cms/">CMS Wagtail</a>
-      <a href="http://localhost:8000/api/v1/health/">Health-check JSON</a>
-      <a href="http://localhost:8081">Adminer</a>
-    </section>
+    <section class="section">
+      <div class="section__head">
+        <h2 class="section__title">Каталог</h2>
+        <NuxtLink to="/catalog" class="section__link">Все категории →</NuxtLink>
+      </div>
 
-    <p class="note">
-      Данные на этой странице уже есть в исходном HTML — проверьте через Ctrl+U.
-      Это и есть серверный рендеринг, на котором строится SEO сайта.
-    </p>
-  </main>
+      <div v-if="categories?.results.length" class="grid grid--categories">
+        <CategoryCard
+          v-for="category in categories.results"
+          :key="category.slug"
+          :category="category"
+        />
+      </div>
+      <p v-else class="muted">Каталог временно недоступен.</p>
+    </section>
+  </div>
 </template>

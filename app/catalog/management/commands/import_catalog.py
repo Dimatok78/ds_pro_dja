@@ -46,6 +46,9 @@ JSONLD_RE = re.compile(
 SPECS_RE = re.compile(r'<table[^>]*class="[^"]*pd-specs[^"]*"[^>]*>(.*?)</table>', re.S | re.I)
 ROW_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
 PDF_RE = re.compile(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>', re.S | re.I)
+H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S | re.I)
+TYPE_RE = re.compile(r'<div[^>]*class="[^"]*pr-card-type[^"]*"[^>]*>(.*?)</div>', re.S | re.I)
+SHORT_RE = re.compile(r'<div[^>]*class="[^"]*pd-short[^"]*"[^>]*>(.*?)</div>', re.S | re.I)
 
 
 # --- Разбор HTML ------------------------------------------------------------
@@ -151,9 +154,15 @@ def scan_pages() -> dict[str, dict]:
         if isinstance(images, str):
             images = [images]
 
+        h1_match = H1_RE.search(html)
+        type_match = TYPE_RE.search(html)
+        short_match = SHORT_RE.search(html)
+
         pages[sku] = {
             "file": path.name,
-            "name": product_ld.get("name", ""),
+            "name": clean_text(h1_match.group(1)) if h1_match else "",
+            "product_type": clean_text(type_match.group(1)) if type_match else "",
+            "short": clean_text(short_match.group(1)) if short_match else "",
             "category_text": product_ld.get("category", ""),
             "description": product_ld.get("description", ""),
             "images": images,
@@ -315,13 +324,16 @@ class Command(BaseCommand):
 
             for index, slug in enumerate(all_slugs, start=1):
                 page = pages.get(slug, {})
-                label = catalog["item_labels"].get(slug) or page.get("name") or slug
+                label = catalog["item_labels"].get(slug) or slug
+                name = page.get("name") or label
+                short = page.get("short") or page.get("description", "")
                 description = page.get("description", "")
 
                 defaults = {
-                    "name": label,
+                    "name": name,
+                    "product_type": page.get("product_type", ""),
                     "sku": slug,
-                    "short_description": description[:300].strip(),
+                    "short_description": short[:600].strip(),
                     "description": f"<p>{escape(description)}</p>" if description else "",
                     "is_published": True,
                     "sort_order": index * 10,

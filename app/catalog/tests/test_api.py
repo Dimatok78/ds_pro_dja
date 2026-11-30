@@ -17,7 +17,8 @@ def catalog_data(db):
     series.categories.add(category)
 
     first = Product.objects.create(
-        name="Акустическая система CX 112",
+        name="DS PROAUDIO CX 112",
+        product_type="Акустическая система",
         slug="ds-proaudio-cx-112",
         sku="ds-proaudio-cx-112",
         short_description="Пассивная коаксиальная АС",
@@ -90,6 +91,9 @@ def test_product_detail_contains_specs_and_documents(api, catalog_data):
 
     assert response.status_code == 200
     payload = response.json()
+    assert payload["name"] == "DS PROAUDIO CX 112"
+    assert payload["short_name"] == "CX 112"
+    assert payload["product_type"] == "Акустическая система"
     assert payload["series"] == "cx"
     assert payload["category_names"] == ["Точечные источники звука"]
     assert payload["specs"][0]["name"] == "Мощность"
