@@ -19,6 +19,12 @@
         // Шрифты и стили перенесены из макета
         { rel: 'stylesheet', href: '/fonts/fonts.css' },
       ],
+      script: [
+        { src: '/js/mnav.js', defer: true },
+        { src: '/js/navbot.js', defer: true },
+        { src: '/js/cookie.js', defer: true },
+        { src: '/js/home-inline.js', defer: true },
+      ],
     },
   },
 
