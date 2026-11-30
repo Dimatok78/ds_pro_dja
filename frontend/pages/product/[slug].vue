@@ -7,6 +7,9 @@ const slug = String(route.params.slug)
 
 const { data: product, error } = await useFetch<ProductDetail>(`/products/${slug}/`, {
   baseURL: apiBase,
+  // Ключ фиксирован: на сервере и в браузере baseURL разный, из-за этого
+  // автоматический ключ не совпадал и гидратация теряла данные.
+  key: `product-${slug}`,
 })
 
 if (error.value) {

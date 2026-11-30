@@ -7,7 +7,10 @@ const slug = String(route.params.slug)
 
 definePageMeta({ key: (route) => route.fullPath })
 
-const { data: series, error } = await useFetch<Series>(`/series/${slug}/`, { baseURL: apiBase })
+const { data: series, error } = await useFetch<Series>(`/series/${slug}/`, {
+  baseURL: apiBase,
+  key: `series-${slug}`,
+})
 
 if (error.value) {
   throw createError({
@@ -26,6 +29,7 @@ const page = computed(() => Number(route.query.page ?? 1))
 const { data: products } = await useFetch<Paginated<ProductListItem>>('/products/', {
   baseURL: apiBase,
   query: { series: slug, page },
+  key: `series-${slug}-products-${page.value}`,
 })
 
 const { data: categories } = await useFetch<Paginated<Category>>('/categories/', {

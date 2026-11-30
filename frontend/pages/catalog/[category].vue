@@ -9,6 +9,7 @@ definePageMeta({ key: (route) => route.fullPath })
 
 const { data: category, error } = await useFetch<Category>(`/categories/${slug}/`, {
   baseURL: apiBase,
+  key: `category-${slug}`,
 })
 
 if (error.value) {
@@ -28,11 +29,13 @@ const page = computed(() => Number(route.query.page ?? 1))
 const { data: products } = await useFetch<Paginated<ProductListItem>>('/products/', {
   baseURL: apiBase,
   query: { category: slug, page },
+  key: `category-${slug}-products-${page.value}`,
 })
 
 const { data: series } = await useFetch<Paginated<Series>>('/series/', {
   baseURL: apiBase,
   query: { category: slug },
+  key: `category-${slug}-series`,
 })
 
 const totalPages = computed(() => Math.ceil((products.value?.count ?? 0) / 20))

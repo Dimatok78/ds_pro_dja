@@ -60,6 +60,9 @@ docker compose exec web ruff check .
 docker compose exec frontend npm run test
 docker compose exec frontend npm run lint
 docker compose exec frontend npm run typecheck
+
+# Браузерная проверка: рендер в headless Edge, ловит ошибки гидратации
+powershell -ExecutionPolicy Bypass -File .\scripts\smoke_ui.ps1
 ```
 
 ## Как связаны части
