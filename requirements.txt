@@ -1,0 +1,24 @@
+# Базовый стек
+Django>=5.2,<5.3
+psycopg[binary]>=3.2,<3.3
+
+# API
+djangorestframework>=3.18,<3.19
+drf-spectacular>=0.30,<0.31
+
+# CMS
+wagtail>=7.4,<8
+
+# Кэш и очереди
+django-redis>=7,<8
+
+# Работа с изображениями (ImageField в моделях товаров)
+Pillow>=11,<12
+
+# Продакшн-сервер (пока не используется, пригодится при деплое)
+gunicorn>=23,<24
+
+# Инструменты разработки и CI
+pytest>=8,<9
+pytest-django>=4.9,<5
+ruff>=0.8,<1

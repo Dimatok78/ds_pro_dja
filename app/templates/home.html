@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Стек запущен — DS ProAudio{% endblock %}
+
+{% block content %}
+  <h1>DS ProAudio — рабочий каркас</h1>
+  <p class="lead">
+    Бэкенд поднят. Публичный сайт работает на Nuxt 3 по адресу
+    <a href="http://localhost:3000">localhost:3000</a>. Эта страница — техническая,
+    для проверки сервисов.
+  </p>
+
+  <section class="cards">
+    <article class="card">
+      <h2>Django</h2>
+      <p class="value">{{ django_version }}</p>
+      <p class="hint">Python {{ python_version }}</p>
+    </article>
+
+    <article class="card">
+      <h2>PostgreSQL</h2>
+      {% if db_error %}
+        <p class="value error">нет связи</p>
+        <p class="hint">{{ db_error }}</p>
+      {% else %}
+        <p class="value ok">подключена</p>
+        <p class="hint">база: {{ db_name }}</p>
+      {% endif %}
+    </article>
+
+    <article class="card">
+      <h2>Режим</h2>
+      {% if debug %}
+        <p class="value">DEBUG</p>
+        <p class="hint">только для разработки</p>
+      {% else %}
+        <p class="value ok">production</p>
+        <p class="hint">DEBUG выключен</p>
+      {% endif %}
+    </article>
+  </section>
+
+  <section class="links">
+    <a href="http://localhost:3000">Сайт (Nuxt)</a>
+    <a href="/cms/">CMS Wagtail</a>
+    <a href="/api/docs/">API (Swagger)</a>
+    <a href="/api/v1/health/">Health-check</a>
+    <a href="/admin/">Админка Django</a>
+    <a href="http://localhost:8081" target="_blank" rel="noopener">Adminer</a>
+  </section>
+
+  {% if db_version %}
+    <details class="dbinfo">
+      <summary>Версия PostgreSQL</summary>
+      <code>{{ db_version }}</code>
+    </details>
+  {% endif %}
+{% endblock %}

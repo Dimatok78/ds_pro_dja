@@ -1,0 +1,36 @@
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: false },
+
+  // SSR обязателен: требования к SEO — п. 6.12 ТЗ
+  ssr: true,
+
+  modules: ['@pinia/nuxt', '@nuxt/eslint'],
+
+  css: ['~/assets/css/main.css'],
+
+  runtimeConfig: {
+    // Внутренний адрес API для серверного рендеринга (внутри Docker-сети)
+    apiServer: process.env.NUXT_API_SERVER || 'http://web:8000/api/v1',
+    public: {
+      // Адрес для браузера: тот же домен, запросы проксируются на Django
+      apiBase: '/api/v1',
+    },
+  },
+
+  vite: {
+    server: {
+      // В разработке /api проксируется на Django, как в продакшене через Nginx
+      proxy: {
+        '/api': {
+          target: process.env.NUXT_API_TARGET || 'http://web:8000',
+          changeOrigin: true,
+        },
+      },
+      // Нужно для работы HMR при монтировании папки с Windows
+      watch: { usePolling: true, interval: 400 },
+    },
+  },
+
+  typescript: { strict: true },
+})
