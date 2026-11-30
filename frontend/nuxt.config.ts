@@ -29,10 +29,9 @@
   },
 
   css: [
-    '~/assets/css/mockup-base.css',
     '~/assets/css/mnav.css',
+    '~/assets/css/mockup-base.css',
     '~/assets/css/footer.css',
-    '~/assets/css/base.css',
   ],
 
   runtimeConfig: {
