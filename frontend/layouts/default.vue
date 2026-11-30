@@ -1,5 +1,4 @@
-<script setup lang="ts">
-const year = new Date().getFullYear()
+﻿<script setup lang="ts">
 </script>
 
 <template>
@@ -8,7 +7,7 @@ const year = new Date().getFullYear()
     <main class="site__main">
       <slot />
     </main>
-    <AppFooter :year="year" />
+    <AppFooter />
   </div>
 </template>
 
