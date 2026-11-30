@@ -32,6 +32,15 @@ export default defineNuxtConfig({
           target: process.env.NUXT_API_TARGET || 'http://web:8000',
           changeOrigin: true,
         },
+        // Медиа и документы Wagtail тоже живут на Django
+        '/media': {
+          target: process.env.NUXT_API_TARGET || 'http://web:8000',
+          changeOrigin: true,
+        },
+        '/documents': {
+          target: process.env.NUXT_API_TARGET || 'http://web:8000',
+          changeOrigin: true,
+        },
       },
       // Нужно для работы HMR при монтировании папки с Windows
       watch: { usePolling: true, interval: 400 },

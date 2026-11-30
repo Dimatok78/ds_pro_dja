@@ -5,12 +5,6 @@ from rest_framework import serializers
 from .models import Category, Product, ProductDocument, ProductImage, ProductSpec, Series
 
 
-def absolute_url(request, url: str | None) -> str | None:
-    if not url:
-        return None
-    return request.build_absolute_uri(url) if request else url
-
-
 class CategorySerializer(serializers.ModelSerializer):
     products_count = serializers.IntegerField(read_only=True)
 
@@ -63,8 +57,10 @@ class ProductImageSerializer(serializers.ModelSerializer):
         fields = ("id", "url", "alt", "width", "height", "sort_order")
 
     def get_url(self, obj: ProductImage) -> str | None:
-        request = self.context.get("request")
-        return absolute_url(request, obj.image.file.url)
+        # Относительный URL: браузер запрашивает тот же домен, Nginx/прокси
+        # направляет /media на Django. Абсолютный адрес с внутренним хостом
+        # контейнера (web:8000) браузеру недоступен.
+        return obj.image.file.url or None
 
 
 class ProductDocumentSerializer(serializers.ModelSerializer):
@@ -76,9 +72,8 @@ class ProductDocumentSerializer(serializers.ModelSerializer):
         fields = ("id", "title", "kind", "kind_display", "url", "sort_order")
 
     def get_url(self, obj: ProductDocument) -> str | None:
-        request = self.context.get("request")
         if obj.file_id:
-            return absolute_url(request, obj.file.url)
+            return obj.file.url
         return obj.url or None
 
 
@@ -112,18 +107,15 @@ class ProductListSerializer(serializers.ModelSerializer):
         if not images:
             return None
         first = images[0]
-        request = self.context.get("request")
         return {
-            "url": absolute_url(request, first.image.file.url),
+            "url": first.image.file.url,
             "alt": first.alt,
             "width": first.image.width,
             "height": first.image.height,
         }
 
     def get_detail_url(self, obj: Product) -> str:
-        request = self.context.get("request")
-        path = f"/api/v1/products/{obj.slug}/"
-        return request.build_absolute_uri(path) if request else path
+        return f"/api/v1/products/{obj.slug}/"
 
 
 class ProductDetailSerializer(ProductListSerializer):
