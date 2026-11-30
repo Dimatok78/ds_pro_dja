@@ -1,56 +1,27 @@
-<template>
-  <header class="header">
-    <div class="header__inner">
-      <NuxtLink to="/" class="header__logo">DS PROAUDIO</NuxtLink>
+﻿<template>
+  <header class="hd">
+    <div class="hd__row">
+      <div class="hd__left">
+        <a class="hd__gisp" href="/catalog" aria-label="ГИСП">
+          <img :src="'/assets/gisp-mark.svg'" alt="Знак ГИСП">
+        </a>
 
-      <nav class="header__nav">
-        <NuxtLink to="/catalog" class="header__link">Каталог</NuxtLink>
-      </nav>
+        <nav class="hd__nav">
+          <NuxtLink to="/catalog" class="hd__link">Продукция</NuxtLink>
+          <span class="hd__soon">Применение</span>
+          <span class="hd__soon">Техподдержка</span>
+          <span class="hd__soon">Клиентам</span>
+        </nav>
+      </div>
+
+      <NuxtLink to="/" class="hd__logo" aria-label="DS PROAUDIO — на главную">
+        <img :src="'/assets/logo.png'" alt="DS PROAUDIO">
+      </NuxtLink>
+
+      <div class="hd__right">
+        <span class="hd__soon">Технологии</span>
+        <span class="hd__pill">Партнёр</span>
+      </div>
     </div>
   </header>
 </template>
-
-<style scoped>
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(17, 17, 20, 0.92);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-}
-
-.header__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 18px 20px;
-}
-
-.header__logo {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.header__nav {
-  display: flex;
-  gap: 24px;
-}
-
-.header__link {
-  font-size: 14px;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.header__link:hover,
-.header__link.router-link-active {
-  color: var(--accent);
-}
-</style>

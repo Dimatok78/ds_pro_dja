@@ -16,61 +16,36 @@ interface HealthResponse {
 
 const apiBase = useApiBase()
 
-const { data, error, pending, refresh } = await useFetch<HealthResponse>('/health/', {
+const { data, error, refresh } = await useFetch<HealthResponse>('/health/', {
   baseURL: apiBase,
   key: 'health',
 })
 
-useSeoMeta({
-  title: 'Состояние стека — DS ProAudio',
-  robots: 'noindex',
-})
+useSeoMeta({ title: 'Состояние стека — DS ProAudio', robots: 'noindex' })
 
 const dbVersion = computed(() => shortVersion(data.value?.database?.version))
 </script>
 
 <template>
-  <div class="container container--narrow">
-    <h1 class="page-title">Стек запущен</h1>
-    <p class="page-lead">
-      Техническая страница: Django + DRF, Wagtail, PostgreSQL, Redis и Nuxt 3 с SSR.
+  <div class="wrap">
+    <header class="page-head">
+      <p class="page-head__kicker">Служебное</p>
+      <h1>Состояние стека</h1>
+      <p class="page-head__lead">
+        Django {{ data?.django ?? '—' }}, Python {{ data?.python ?? '—' }}, PostgreSQL {{ dbVersion }}.
+      </p>
+    </header>
+
+    <p v-if="error" class="muted">
+      API не отвечает: {{ error.message }}
+      <button type="button" class="btn btn--dark" @click="refresh()">Повторить</button>
     </p>
 
-    <p v-if="error" class="alert">
-      Не удалось получить ответ API: {{ error.message }}
-      <button type="button" class="button button--small" @click="refresh()">Повторить</button>
-    </p>
-
-    <section v-else class="grid grid--status">
-      <article class="card">
-        <h2>Django</h2>
-        <p class="value">{{ data?.django ?? '—' }}</p>
-        <p class="hint">Python {{ data?.python ?? '—' }}</p>
-      </article>
-
-      <article class="card">
-        <h2>PostgreSQL</h2>
-        <p class="value" :class="data?.database?.ok ? 'ok' : 'error'">
-          {{ data?.database?.ok ? 'подключена' : 'нет связи' }}
-        </p>
-        <p class="hint">{{ dbVersion }}</p>
-      </article>
-
-      <article class="card">
-        <h2>Redis</h2>
-        <p class="value" :class="data?.cache?.ok ? 'ok' : 'error'">
-          {{ data?.cache?.ok ? 'подключён' : 'нет связи' }}
-        </p>
-        <p class="hint">{{ data?.cache?.error || 'кэш и очереди' }}</p>
-      </article>
-
-      <article class="card">
-        <h2>Режим</h2>
-        <p class="value">{{ data?.debug ? 'DEBUG' : 'production' }}</p>
-        <p class="hint">SSR {{ pending ? 'загружается' : 'включён' }}</p>
-      </article>
-    </section>
-
-    <p class="note">Данные приходят из API Django и уже присутствуют в исходном HTML (SSR).</p>
+    <ul v-else>
+      <li>Django: {{ data?.django }}</li>
+      <li>PostgreSQL: {{ data?.database?.ok ? 'подключена' : 'нет связи' }} ({{ dbVersion }})</li>
+      <li>Redis: {{ data?.cache?.ok ? 'подключён' : 'нет связи' }}</li>
+      <li>Режим: {{ data?.debug ? 'DEBUG' : 'production' }}</li>
+    </ul>
   </div>
 </template>

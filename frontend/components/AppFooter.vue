@@ -1,35 +1,32 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 defineProps<{ year: number }>()
 </script>
 
 <template>
-  <footer class="footer">
-    <div class="footer__inner">
-      <span>© {{ year }} DS PROAUDIO</span>
-      <span class="footer__note">Профессиональная акустика российского производства</span>
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft__top">
+        <div class="ft__brand">
+          <img :src="'/assets/logo.png'" alt="DS PROAUDIO">
+          <p class="ft__tag">Российский производитель концертной акустики полного цикла.</p>
+        </div>
+
+        <div>
+          <div class="ft__h">Каталог</div>
+          <NuxtLink to="/catalog" class="ft__phone">Вся продукция</NuxtLink>
+        </div>
+
+        <div>
+          <div class="ft__h">Контакты</div>
+          <a class="ft__phone" href="tel:+74951501238">+7 495 150-12-38</a>
+          <a class="ft__mail" href="mailto:info@ds-proaudio.ru">info@ds-proaudio.ru</a>
+        </div>
+      </div>
+
+      <div class="ft__bottom">
+        <span>© {{ year }} DS PROAUDIO</span>
+        <span>Москва, Остаповский проезд, д. 3с8</span>
+      </div>
     </div>
   </footer>
 </template>
-
-<style scoped>
-.footer {
-  border-top: 1px solid var(--border);
-  margin-top: 64px;
-}
-
-.footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  justify-content: space-between;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px 20px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.footer__note {
-  opacity: 0.7;
-}
-</style>

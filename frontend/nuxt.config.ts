@@ -1,4 +1,4 @@
-export default defineNuxtConfig({
+﻿export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
 
@@ -13,7 +13,16 @@ export default defineNuxtConfig({
     appManifest: false,
   },
 
-  css: ['~/assets/css/main.css'],
+  app: {
+    head: {
+      link: [
+        // Шрифты и стили перенесены из макета
+        { rel: 'stylesheet', href: '/fonts/fonts.css' },
+      ],
+    },
+  },
+
+  css: ['~/assets/css/base.css'],
 
   runtimeConfig: {
     // Внутренний адрес API для серверного рендеринга (внутри Docker-сети)

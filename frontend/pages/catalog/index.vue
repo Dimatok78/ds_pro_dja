@@ -15,25 +15,30 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="container">
-    <nav class="breadcrumbs">
+  <div class="wrap">
+    <nav class="crumbs">
       <NuxtLink to="/">Главная</NuxtLink>
       <span>/</span>
       <span>Каталог</span>
     </nav>
 
-    <h1 class="page-title">Каталог продукции</h1>
-    <p class="page-lead">
-      11 категорий: от линейных массивов и точечных источников до усилителей и аксессуаров.
-    </p>
+    <header class="page-head">
+      <p class="page-head__kicker">Продукция</p>
+      <h1>Каталог</h1>
+      <p class="page-head__lead">
+        11 категорий: от линейных массивов и точечных источников до усилителей и аксессуаров.
+      </p>
+    </header>
 
-    <div v-if="categories?.results.length" class="grid grid--categories">
-      <CategoryCard
-        v-for="category in categories.results"
-        :key="category.slug"
-        :category="category"
-      />
-    </div>
-    <p v-else class="muted">Каталог временно недоступен.</p>
+    <section class="section">
+      <div v-if="categories?.results.length" class="cat-grid">
+        <CategoryCard
+          v-for="category in categories.results"
+          :key="category.slug"
+          :category="category"
+        />
+      </div>
+      <p v-else class="muted">Каталог временно недоступен.</p>
+    </section>
   </div>
 </template>

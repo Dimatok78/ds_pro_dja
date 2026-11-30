@@ -41,15 +41,16 @@ const { data: series } = await useFetch<Paginated<Series>>('/series/', {
 const totalPages = computed(() => Math.ceil((products.value?.count ?? 0) / 20))
 
 useSeoMeta({
-  title: `${category.value.name} — каталог DS PROAUDIO`,
+  title: category.value.seo_title || `${category.value.name} — DS PROAUDIO`,
   description:
-    category.value.seo_description || category.value.description.replace(/<[^>]+>/g, ' ').slice(0, 160),
+    category.value.seo_description ||
+    category.value.description.replace(/<[^>]+>/g, ' ').slice(0, 160),
 })
 </script>
 
 <template>
-  <div class="container">
-    <nav class="breadcrumbs">
+  <div class="wrap">
+    <nav class="crumbs">
       <NuxtLink to="/">Главная</NuxtLink>
       <span>/</span>
       <NuxtLink to="/catalog">Каталог</NuxtLink>
@@ -57,31 +58,26 @@ useSeoMeta({
       <span>{{ category!.name }}</span>
     </nav>
 
-    <h1 class="page-title">{{ category!.name }}</h1>
-    <p class="page-lead">Товаров в категории: {{ products?.count ?? 0 }}</p>
+    <header class="page-head">
+      <p class="page-head__kicker">Категория</p>
+      <h1>{{ category!.name }}</h1>
+      <p class="page-head__lead">Моделей в категории: {{ products?.count ?? 0 }}</p>
+    </header>
 
-    <!-- eslint-disable-next-line vue/no-v-html -- HTML из CMS Wagtail, редактор доверенный -->
-    <div v-if="category!.description" class="rich page-description" v-html="category!.description" />
-
-    <section v-if="series?.results.length" class="section">
-      <h2 class="section__title">Серии</h2>
-      <div class="tags">
-        <NuxtLink
-          v-for="item in series.results"
-          :key="item.slug"
-          :to="`/series/${item.slug}`"
-          class="tag"
-        >
-          {{ item.name }}
-          <span class="tag__count">{{ item.products_count }}</span>
-        </NuxtLink>
-      </div>
-    </section>
+    <div v-if="series?.results.length" class="tags">
+      <NuxtLink
+        v-for="item in series.results"
+        :key="item.slug"
+        :to="`/series/${item.slug}`"
+        class="tag"
+      >
+        {{ item.name }}
+        <span class="tag__count">{{ item.products_count }}</span>
+      </NuxtLink>
+    </div>
 
     <section class="section">
-      <h2 class="section__title">Товары</h2>
-
-      <div v-if="products?.results.length" class="grid grid--products">
+      <div v-if="products?.results.length" class="pr-grid">
         <ProductCard
           v-for="product in products.results"
           :key="product.slug"
@@ -91,21 +87,9 @@ useSeoMeta({
       <p v-else class="muted">В этой категории пока нет опубликованных товаров.</p>
 
       <nav v-if="totalPages > 1" class="pagination">
-        <NuxtLink
-          v-if="page > 1"
-          :to="{ query: { page: page - 1 } }"
-          class="pagination__link"
-        >
-          ← Назад
-        </NuxtLink>
-        <span class="pagination__current">Страница {{ page }} из {{ totalPages }}</span>
-        <NuxtLink
-          v-if="page < totalPages"
-          :to="{ query: { page: page + 1 } }"
-          class="pagination__link"
-        >
-          Вперёд →
-        </NuxtLink>
+        <NuxtLink v-if="page > 1" :to="{ query: { page: page - 1 } }">← Назад</NuxtLink>
+        <span class="muted">Страница {{ page }} из {{ totalPages }}</span>
+        <NuxtLink v-if="page < totalPages" :to="{ query: { page: page + 1 } }">Вперёд →</NuxtLink>
       </nav>
     </section>
   </div>

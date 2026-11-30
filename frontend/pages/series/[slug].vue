@@ -41,8 +41,8 @@ const categoryNames = computed(
   () => new Map((categories.value?.results ?? []).map((item) => [item.slug, item.name])),
 )
 
-function categoryName(slugValue: string): string {
-  return categoryNames.value.get(slugValue) ?? slugValue
+function categoryName(value: string): string {
+  return categoryNames.value.get(value) ?? value
 }
 
 const totalPages = computed(() => Math.ceil((products.value?.count ?? 0) / 20))
@@ -56,8 +56,8 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="container">
-    <nav class="breadcrumbs">
+  <div class="wrap">
+    <nav class="crumbs">
       <NuxtLink to="/">Главная</NuxtLink>
       <span>/</span>
       <NuxtLink to="/catalog">Каталог</NuxtLink>
@@ -65,25 +65,25 @@ useSeoMeta({
       <span>{{ series!.name }}</span>
     </nav>
 
-    <h1 class="page-title">{{ series!.name }}</h1>
-    <p class="page-lead">Моделей в серии: {{ products?.count ?? 0 }}</p>
+    <header class="page-head">
+      <p class="page-head__kicker">Серия</p>
+      <h1>{{ series!.name }}</h1>
+      <p class="page-head__lead">Моделей в серии: {{ products?.count ?? 0 }}</p>
+    </header>
 
-    <!-- eslint-disable-next-line vue/no-v-html -- HTML из CMS Wagtail, редактор доверенный -->
-    <div v-if="series!.description" class="rich page-description" v-html="series!.description" />
-
-    <div v-if="series!.categories.length" class="tags section">
+    <div v-if="series!.categories.length" class="tags">
       <NuxtLink
         v-for="category in series!.categories"
         :key="category"
         :to="`/catalog/${category}`"
-        class="tag tag--muted"
+        class="tag"
       >
         {{ categoryName(category) }}
       </NuxtLink>
     </div>
 
     <section class="section">
-      <div v-if="products?.results.length" class="grid grid--products">
+      <div v-if="products?.results.length" class="pr-grid">
         <ProductCard
           v-for="product in products.results"
           :key="product.slug"
@@ -93,17 +93,9 @@ useSeoMeta({
       <p v-else class="muted">В этой серии пока нет опубликованных товаров.</p>
 
       <nav v-if="totalPages > 1" class="pagination">
-        <NuxtLink v-if="page > 1" :to="{ query: { page: page - 1 } }" class="pagination__link">
-          ← Назад
-        </NuxtLink>
-        <span class="pagination__current">Страница {{ page }} из {{ totalPages }}</span>
-        <NuxtLink
-          v-if="page < totalPages"
-          :to="{ query: { page: page + 1 } }"
-          class="pagination__link"
-        >
-          Вперёд →
-        </NuxtLink>
+        <NuxtLink v-if="page > 1" :to="{ query: { page: page - 1 } }">← Назад</NuxtLink>
+        <span class="muted">Страница {{ page }} из {{ totalPages }}</span>
+        <NuxtLink v-if="page < totalPages" :to="{ query: { page: page + 1 } }">Вперёд →</NuxtLink>
       </nav>
     </section>
   </div>
