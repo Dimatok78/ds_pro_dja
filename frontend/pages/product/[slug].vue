@@ -5,9 +5,17 @@ const route = useRoute()
 const apiBase = useApiBase()
 const slug = String(route.params.slug)
 
-const { data: product } = await useFetch<ProductDetail>(`/products/${slug}/`, {
+const { data: product, error } = await useFetch<ProductDetail>(`/products/${slug}/`, {
   baseURL: apiBase,
 })
+
+if (error.value) {
+  throw createError({
+    statusCode: error.value.statusCode ?? 502,
+    statusMessage:
+      error.value.statusCode === 404 ? 'Товар не найден' : 'Сервис каталога временно недоступен',
+  })
+}
 
 if (!product.value) {
   throw createError({ statusCode: 404, statusMessage: 'Товар не найден' })

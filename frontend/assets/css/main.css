@@ -163,6 +163,17 @@ a {
   font-size: 13px;
 }
 
+.button--ghost {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.button--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* --- Хлебные крошки --- */
 
 .breadcrumbs {

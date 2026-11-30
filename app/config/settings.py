@@ -184,7 +184,10 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"anon": "60/min"},
+    # SSR делает несколько запросов на страницу с одного адреса контейнера,
+    # поэтому лимит выше пользовательского. В продакшене считаем по реальному IP
+    # клиента (Nginx → X-Real-IP), см. п. 6.12 ТЗ.
+    "DEFAULT_THROTTLE_RATES": {"anon": "300/min"},
     "DEFAULT_RENDERER_CLASSES": (
         [
             "rest_framework.renderers.JSONRenderer",

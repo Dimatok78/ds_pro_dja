@@ -7,7 +7,17 @@ const slug = String(route.params.category)
 
 definePageMeta({ key: (route) => route.fullPath })
 
-const { data: category } = await useFetch<Category>(`/categories/${slug}/`, { baseURL: apiBase })
+const { data: category, error } = await useFetch<Category>(`/categories/${slug}/`, {
+  baseURL: apiBase,
+})
+
+if (error.value) {
+  throw createError({
+    statusCode: error.value.statusCode ?? 502,
+    statusMessage:
+      error.value.statusCode === 404 ? 'Категория не найдена' : 'Сервис каталога временно недоступен',
+  })
+}
 
 if (!category.value) {
   throw createError({ statusCode: 404, statusMessage: 'Категория не найдена' })

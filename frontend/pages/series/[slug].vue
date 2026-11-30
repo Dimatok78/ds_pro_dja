@@ -7,7 +7,15 @@ const slug = String(route.params.slug)
 
 definePageMeta({ key: (route) => route.fullPath })
 
-const { data: series } = await useFetch<Series>(`/series/${slug}/`, { baseURL: apiBase })
+const { data: series, error } = await useFetch<Series>(`/series/${slug}/`, { baseURL: apiBase })
+
+if (error.value) {
+  throw createError({
+    statusCode: error.value.statusCode ?? 502,
+    statusMessage:
+      error.value.statusCode === 404 ? 'Серия не найдена' : 'Сервис каталога временно недоступен',
+  })
+}
 
 if (!series.value) {
   throw createError({ statusCode: 404, statusMessage: 'Серия не найдена' })
